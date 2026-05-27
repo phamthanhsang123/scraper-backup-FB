@@ -89,14 +89,22 @@ export default function FacebookPosts({ mockPosts }: { mockPosts: GroupSummaryTy
                                         </div>
                                     </div>
                                     <div className="w-full">
-                                        <a href={post.hot_post.url} target="_blank" rel="noopener noreferrer"
+                                        <a
+                                            href={post.hot_post.url || "#"}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={(event) => {
+                                                if (!post.hot_post?.url) {
+                                                    event.preventDefault();
+                                                }
+                                            }}
                                             className={
                                                 [" flex items-center justify-center   text-white text-sm font-medium ",
-                                                    "bg-gradient-to-r from-blue-500 to-blue-600",
+                                                    post.hot_post.url ? "bg-gradient-to-r from-blue-500 to-blue-600" : "bg-slate-400 cursor-not-allowed",
                                                     "  shadow-md",
                                                     "  transition-all duration-300",
-                                                    " hover:from-blue-600 hover:to-blue-700",
-                                                    "hover:shadow-lg hover:scale-[1.03]",
+                                                    post.hot_post.url ? " hover:from-blue-600 hover:to-blue-700" : "",
+                                                    post.hot_post.url ? "hover:shadow-lg hover:scale-[1.03]" : "",
                                                     "active:scale-95",
                                                     "rounded-lg px-3 py-2"
                                                 ].join(" ")

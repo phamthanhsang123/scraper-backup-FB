@@ -18,6 +18,13 @@ import { useGetIntents } from "../hooks/useGetIntents";
 
 // Mảng dữ liệu tĩnh (Nên viết hoa tên biến để thể hiện đây là Constant)
 import { SelectPresetGroupsModal } from "./SelectPresetGroupsModal";
+
+const DEFAULT_SCAN_INTENTS: IntentItemDTO[] = [
+    { name: "Tổng hợp", value: "general" },
+    { name: "Tuyển dụng", value: "recruitment" },
+    { name: "Bán hàng", value: "sales" },
+];
+
 export default function CrawlFB_Form() {
     const route = useRouter()
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -31,6 +38,8 @@ export default function CrawlFB_Form() {
             if (fetchedData && fetchedData.length > 0) {
                 // Nối dữ liệu API mới tải đằng sau các kịch bản chuẩn gốc
                 setLocalIntentsList(fetchedData);
+            } else {
+                setLocalIntentsList(DEFAULT_SCAN_INTENTS);
             }
         };
         loadApiData();
